@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="L-Weaver-studio/ Tsvetelina Stoyanova" />
+  <meta name="description" content="Tsvetelina Stoyanova | Junior QA & Game Tester and Independent Web & Automation Developer (L-Weaver Studio). Remote QA testing, bug reporting, websites, and custom tools." />
+  <title>Tsvetelina Stoyanova | QA Game Tester & Web Developer — L-Weaver Studio</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --bg-card: #131a29;
+      --bg-card-hover: #182236;
+      --border: #243049;
+      --text: #e6edf7;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --success: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --radius: 12px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      --mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header & Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 15, 23, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+      gap: 12px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      letter-spacing: 0.3px;
+    }
+    .brand span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    .lang-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .lang-btn:hover { background: var(--bg-card-hover); }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .badge.green {
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--success);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.85rem);
+      line-height: 1.2;
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      max-width: 760px;
+      margin-bottom: 28px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: 0.15s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #06101d;
+    }
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { background: var(--bg-card-hover); }
+
+    /* Sections */
+    section {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 1.55rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      font-size: 0.98rem;
+    }
+
+    /* Grid & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      transition: 0.15s ease;
+    }
+    .card:hover {
+      border-color: #36496e;
+      background: var(--bg-card-hover);
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 12px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: #0d1320;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    /* Bug Report Showcase */
+    .bug-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .bug-box {
+      background: #080c13;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      color: #dbeafe;
+    }
+
+    .sev-high { color: var(--danger); font-weight: 700; }
+    .sev-med { color: var(--warn); font-weight: 700; }
+
+    /* Pricing / Services */
+    .price {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--success);
+      margin: 8px 0 12px;
+    }
+
+    ul.clean-list {
+      list-style: none;
+      margin-top: 8px;
+    }
+    ul.clean-list li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 7px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+    ul.clean-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    /* Contact Box */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .contact-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .contact-item small {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      margin-bottom: 4px;
+    }
+    .contact-item strong, .contact-item a {
+      font-size: 0.96rem;
+      word-break: break-all;
+    }
+
+    footer {
+      padding: 32px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links a.hide-mobile { display: none; }
+      .hero { padding: 44px 0 36px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="brand">Tsvetelina Stoyanova <span>| L-Weaver Studio</span></div>
+    <nav class="nav-links">
+      <a href="#qa" class="hide-mobile" data-en="QA & Game Testing" data-bg="QA & Гейм Тестинг">QA & Game Testing</a>
+      <a href="#bugs" class="hide-mobile" data-en="Bug Reports" data-bg="Бъг Репорти">Bug Reports</a>
+      <a href="#projects" class="hide-mobile" data-en="Projects" data-bg="Проекти">Проекти</a>
+      <a href="#services" class="hide-mobile" data-en="Client Services (€)" data-bg="Услуги (€)">Client Services (€)</a>
+      <a href="#contact" data-en="Contact" data-bg="Контакт">Contact</a>
+      <button class="lang-btn" id="langToggle" onclick="toggleLang()">BG / EN</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="badge-row">
+        <span class="badge green" data-en="● Available for Remote QA Roles & Client Projects" data-bg="● Свободна за Remote QA позиции и клиентски проекти">● Available for Remote QA Roles & Client Projects</span>
+        <span class="badge">Varna, Bulgaria (Remote)</span>
+      </div>
+
+      <h1 data-en="Junior QA Game Tester & Independent Web / Automation Builder"
+          data-bg="Junior QA Game Tester & Независим Уеб / Автоматизация Разработчик">
+        Junior QA Game Tester & Independent Web / Automation Builder
+      </h1>
+
+      <p data-en="I help game studios and software teams catch critical bugs before launch through methodical testing and clear English bug reports — and I build fast, practical websites and automation tools for businesses."
+         data-bg="Помагам на гейминг студиа и софтуерни екипи да откриват критични бъгове преди пускане чрез методично тестване и ясни репорти на английски — и създавам бързи, практични сайтове и инструменти за бизнеса.">
+        I help game studios and software teams catch critical bugs before launch through methodical testing and clear English bug reports — and I build fast, practical websites and automation tools for businesses.
+      </p>
+
+      <div class="cta-group">
+        <a href="#bugs" class="btn btn-primary" data-en="Inspect QA Bug Reports" data-bg="Виж QA Бъг Репорти">Inspect QA Bug Reports</a>
+        <a href="#services" class="btn btn-secondary" data-en="Hire for Web & Tools (€)" data-bg="Поръчай сайт или софтуер (€)">Hire for Web & Tools (€)</a>
+        <a href="viber://chat?number=%2B359884468329" class="btn btn-secondary">Viber: +359 884 468 329</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- QA SKILLS & DUAL CAPABILITIES -->
+  <section id="qa">
+    <div class="container">
+      <h2 data-en="Core Capabilities" data-bg="Основни Умения и Насоки">Core Capabilities</h2>
+      <p class="section-sub"
+         data-en="Combining structured Quality Assurance discipline with hands-on development knowledge."
+         data-bg="Комбинация от структурирана QA дисциплина и реални познания по разработка.">
+        Combining structured Quality Assurance discipline with hands-on development knowledge.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 data-en="1. Game & Software QA Testing" data-bg="1. Тестване на игри и софтуер (QA)">1. Game & Software QA Testing</h3>
+          <p data-en="Systematic testing focused on reproducibility, edge cases, UI consistency, and clear developer-ready documentation in written English."
+             data-bg="Систематично тестване с фокус върху възпроизводимост, гранични случаи (edge cases), UI и ясна документация на английски.">
+            Systematic testing focused on reproducibility, edge cases, UI consistency, and clear developer-ready documentation in written English.
+          </p>
+          <ul class="clean-list">
+            <li data-en="Exploratory, Functional, UI/UX & Regression Testing" data-bg="Exploratory, Functional, UI/UX и Regression тестване">Exploratory, Functional, UI/UX & Regression Testing</li>
+            <li data-en="Exact Reproduction Steps, Severity/Priority classification, Logs & Video/Screenshot proof" data-bg="Точни стъпки за възпроизвеждане, Severity/Priority, логове и доказателства">Exact Reproduction Steps, Severity/Priority classification, Logs & Video/Screenshot proof</li>
+            <li data-en="Cross-environment testing: Linux (Desktop/CLI), Android mobile devices, Web browsers (DevTools)" data-bg="Тестване на различни среди: Linux, Android устройства, уеб браузъри (DevTools)">Cross-environment testing: Linux (Desktop/CLI), Android mobile devices, Web browsers (DevTools)</li>
+            <li data-en="10+ years remote operational accuracy & strict procedure compliance" data-bg="10+ години дистанционен опит с висока точност и работа по процедури">10+ years remote operational accuracy & strict procedure compliance</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Bug Reporting</span>
+            <span class="tag">Test Cases</span>
+            <span class="tag">Linux</span>
+            <span class="tag">Android</span>
+            <span class="tag">DevTools</span>
+            <span class="tag">GitHub Issues</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 data-en="2. Full-Stack Web & Automation (L-Weaver Studio)" data-bg="2. Уеб разработка и автоматизации (L-Weaver Studio)">2. Full-Stack Web & Automation (L-Weaver Studio)</h3>
+          <p data-en="Because I build software myself, I understand how code breaks — and I create lightweight, high-converting websites and custom calculators for businesses."
+             data-bg="Тъй като сама пиша код, разбирам как се чупи софтуерът — и изграждам леки, бързи сайтове, онлайн магазини и калкулатори за бизнеса.">
+            Because I build software myself, I understand how code breaks — and I create lightweight, high-converting websites and custom calculators for businesses.
+          </p>
+          <ul class="clean-list">
+            <li data-en="Fast static & interactive business websites, landing pages, and portfolios" data-bg="Бързи бизнес сайтове, целеви страници (landing pages) и портфолиа">Fast static & interactive business websites, landing pages, and portfolios</li>
+            <li data-en="WordPress & WooCommerce stores, custom themes/plugins, multilingual setups" data-bg="WordPress и WooCommerce магазини, персонализирани теми и плъгини">WordPress & WooCommerce stores, custom themes/plugins, multilingual setups</li>
+            <li data-en="Python & JavaScript automation tools, PDF/quote generators, AI workflows" data-bg="Python и JavaScript автоматизации, генератори на оферти/PDF и AI процеси">Python & JavaScript automation tools, PDF/quote generators, AI workflows</li>
+            <li data-en="SEO structure, subtitling/translation (BG/EN), and digital product setup" data-bg="SEO структура, субтитриране/превод (BG/EN) и дигитални продукти">SEO structure, subtitling/translation (BG/EN), and digital product setup</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">HTML/CSS/JS</span>
+            <span class="tag">Python / FastAPI</span>
+            <span class="tag">WordPress</span>
+            <span class="tag">Three.js</span>
+            <span class="tag">Automation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE QA BUG REPORT PORTFOLIO -->
+  <section id="bugs">
+    <div class="container">
+      <h2 data-en="QA Portfolio: Sample Game Bug Reports" data-bg="QA Портфолио: Примерни Бъг Репорти за Игри">QA Portfolio: Sample Game Bug Reports</h2>
+      <p class="section-sub"
+         data-en="Examples of structured, developer-ready bug documentation across PC and Android builds."
+         data-bg="Примери за структурирана документация на бъгове за PC и Android билдове, готова за разработчици.">
+        Examples of structured, developer-ready bug documentation across PC and Android builds.
+      </p>
+
+      <div class="bug-tabs">
+        <button class="tab-btn active" onclick="showBug(0, this)">BUG-01: Inventory Soft-Lock (PC)</button>
+        <button class="tab-btn" onclick="showBug(1, this)">BUG-02: Collision Out-of-Bounds (PC)</button>
+        <button class="tab-btn" onclick="showBug(2, this)">BUG-03: Touch Input Freeze on Resume (Android)</button>
+      </div>
+
+      <div class="bug-box" id="bugDisplay"></div>
+    </div>
+  </section>
+
+  <!-- LIVE PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <h2 data-en="Selected Live Projects" data-bg="Избрани Реални Проекти">Selected Live Projects</h2>
+      <p class="section-sub"
+         data-en="Built, deployed, and tested end-to-end across desktop and mobile devices."
+         data-bg="Изградени, пуснати и тествани от край до край на десктоп и мобилни устройства.">
+        Built, deployed, and tested end-to-end across desktop and mobile devices.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>L-Weaver Studio</h3>
+          <p data-en="Main web engineering and digital solutions hub showcasing web apps, automation tools, and client services."
+             data-bg="Основен хъб за уеб разработка и дигитални решения, представящ уеб приложения, автоматизации и услуги.">
+            Main web engineering and digital solutions hub showcasing web apps, automation tools, and client services.
+          </p>
+          <a href="https://lifeweaverlifeweaver-hash.github.io/L-Weaver-Studio.github.io/" target="_blank" rel="noopener">Visit Live Site →</a>
+          <div class="tags"><span class="tag">HTML/CSS/JS</span><span class="tag">Responsive UI</span></div>
+        </div>
+
+        <div class="card">
+          <h3>BuildCost Pro / ПТО Мастър</h3>
+          <p data-en="Construction quantity-surveying, Act 19 documentation, and unit-pricing calculator built in Euros (€)."
+             data-bg="Софтуер за строително остойностяване, КСС, Акт 19 и калкулация на единични цени в евро (€).">
+            Construction quantity-surveying, Act 19 documentation, and unit-pricing calculator built in Euros (€).
+          </p>
+          <a href="https://lifeweaverlifeweaver-hash.github.io/buildcost-pro.html" target="_blank" rel="noopener">Open Web App →</a>
+          <div class="tags"><span class="tag">Calculator Logic</span><span class="tag">Euro (€)</span></div>
+        </div>
+
+        <div class="card">
+          <h3>AffiliateFlow 10%</h3>
+          <p data-en="Automated partner promotion generator, social post builder, and digital contract-signing workflow."
+             data-bg="Система за партньорски маркетинг, генериране на постове и онлайн подписване на договори.">
+            Automated partner promotion generator, social post builder, and digital contract-signing workflow.
+          </p>
+          <a href="https://lifeweaverlifeweaver-hash.github.io/AffiliateFlow-10-/" target="_blank" rel="noopener">Open Web App →</a>
+          <div class="tags"><span class="tag">Workflow</span><span class="tag">Lead Gen</span></div>
+        </div>
+
+        <div class="card">
+          <h3>L-Weaver Kids Academy</h3>
+          <p data-en="Gamified interactive educational platform for grades 1–4 with instant scoring, levels, and mobile-first UI."
+             data-bg="Геймифицирана образователна платформа за 1–4 клас с нива, точки и мобилен интерфейс.">
+            Gamified interactive educational platform for grades 1–4 with instant scoring, levels, and mobile-first UI.
+          </p>
+          <a href="https://lifeweaverlifeweaver-hash.github.io/l-weaver-kids-academy/" target="_blank" rel="noopener">Play / Test App →</a>
+          <div class="tags"><span class="tag">Gamification</span><span class="tag">UI/UX</span></div>
+        </div>
+
+        <div class="card">
+          <h3>BritishPuzzles Storefront</h3>
+          <p data-en="Lightweight e-commerce catalog and ordering storefront priced in Euros with clean mobile navigation."
+             data-bg="Лек онлайн каталог и магазин за пъзели с цени в евро и изчистена мобилна навигация.">
+            Lightweight e-commerce catalog and ordering storefront priced in Euros with clean mobile navigation.
+          </p>
+          <a href="https://lifeweaverlifeweaver-hash.github.io/british-puzzles/" target="_blank" rel="noopener">View Storefront →</a>
+          <div class="tags"><span class="tag">E-Commerce</span><span class="tag">Euro (€)</span></div>
+        </div>
+
+        <div class="card">
+          <h3>L-Studio Portfolio</h3>
+          <p data-en="Compact showcase of web prototypes, business landing pages, and custom front-end components."
+             data-bg="Компактно портфолио с уеб прототипи, бизнес страници и фронтенд компоненти.">
+            Compact showcase of web prototypes, business landing pages, and custom front-end components.
+          </p>
+          <a href="https://lifeweaverlifeweaver-hash.github.io/L-studio/" target="_blank" rel="noopener">View L-Studio →</a>
+          <div class="tags"><span class="tag">Prototypes</span><span class="tag">Front-End</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES FOR CLIENTS (EUR ONLY) -->
+  <section id="services">
+    <div class="container">
+      <h2 data-en="Services & Packages for Clients (Prices in €)" data-bg="Услуги и Пакети за Клиенти (Цени в €)">Services & Packages for Clients (Prices in €)</h2>
+      <p class="section-sub"
+         data-en="Clear, fixed-scope solutions with fast delivery and zero unnecessary overhead."
+         data-bg="Ясни решения с фиксиран обхват, бързо изпълнение и без излишни разходи.">
+        Clear, fixed-scope solutions with fast delivery and zero unnecessary overhead.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3 data-en="Website / App QA Audit" data-bg="QA Одит на сайт или приложение">Website / App QA Audit</h3>
+          <div class="price">From €50</div>
+          <p data-en="Full manual testing of your website, store, or indie game build on desktop & mobile."
+             data-bg="Пълно ръчно тестване на вашия сайт, магазин или игра на десктоп и телефон.">
+            Full manual testing of your website, store, or indie game build on desktop & mobile.
+          </p>
+          <ul class="clean-list">
+            <li data-en="Broken links, forms, checkout & UI layout checks" data-bg="Проверка на форми, количка, линкове и мобилна визия">Broken links, forms, checkout & UI layout checks</li>
+            <li data-en="Prioritized Bug Report document (EN or BG)" data-bg="Подреден документ с всички открити грешки и решения">Prioritized Bug Report document (EN or BG)</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 data-en="Business Landing Page / Portfolio" data-bg="Бизнес сайт / Landing Page">Business Landing Page / Portfolio</h3>
+          <div class="price">From €150</div>
+          <p data-en="Fast, mobile-ready website with Viber/WhatsApp integration, contact forms, and SEO setup."
+             data-bg="Бърз, мобилен сайт с директна връзка към Viber, форма за запитвания и SEO основа.">
+            Fast, mobile-ready website with Viber/WhatsApp integration, contact forms, and SEO setup.
+          </p>
+          <ul class="clean-list">
+            <li data-en="Zero monthly hosting fees option (GitHub Pages)" data-bg="Възможност за 0 € месечен хостинг (GitHub Pages)">Zero monthly hosting fees option (GitHub Pages)</li>
+            <li data-en="Delivered ready to attract clients in 3–5 days" data-bg="Готов за привличане на клиенти за 3–5 дни">Delivered ready to attract clients in 3–5 days</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 data-en="Custom Calculator / Automation Tool" data-bg="Персонален калкулатор / Автоматизация">Custom Calculator / Automation Tool</h3>
+          <div class="price">From €200</div>
+          <p data-en="Tailored web tools for pricing quotes, PDF generation, WordPress, or workflow automation."
+             data-bg="Инструменти за оферти, генериране на PDF документи, WordPress или бизнес автоматизация.">
+            Tailored web tools for pricing quotes, PDF generation, WordPress, or workflow automation.
+          </p>
+          <ul class="clean-list">
+            <li data-en="Built specifically for your business rules" data-bg="Изработено точно по правилата на вашия бизнес">Built specifically for your business rules</li>
+            <li data-en="Full source code ownership included" data-bg="Пълна собственост върху изходния код">Full source code ownership included</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <h2 data-en="Direct Contact" data-bg="Директен Контакт">Direct Contact</h2>
+      <p class="section-sub"
+         data-en="For QA / Game Tester job opportunities, test tasks, or client project inquiries:"
+         data-bg="За предложения за работа като QA / Game Tester, тестови задачи или поръчка на проект:">
+        For QA / Game Tester job opportunities, test tasks, or client project inquiries:
+      </p>
+
+      <div class="contact-grid">
+        <div class="contact-item">
+          <small>Phone & Viber</small>
+          <a href="tel:+359884468329">+359 884 468 329</a>
+        </div>
+        <div class="contact-item">
+          <small>Email</small>
+          <a href="mailto:lifeweaverlifeweaver@gmail.com">lifeweaverlifeweaver@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <small>Location</small>
+          <strong>Varna (Zornitsa), Bulgaria — Remote</strong>
+        </div>
+        <div class="contact-item">
+          <small>Studio & GitHub</small>
+          <a href="https://lifeweaverlifeweaver-hash.github.io/L-Weaver-Studio.github.io/" target="_blank" rel="noopener">L-Weaver Studio</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    © 2026 L-Weaver-studio / Tsvetelina Stoyanova • Built for speed, clarity & precision.
+  </div>
+</footer>
+
+<script>
+  const bugReports = [
+    `ID: BUG-01
+Title: [UI / Inventory] Game soft-locks when dragging a stacked consumable into an occupied slot
+Platform / Build: PC (Linux / Windows), Build v1.4.2, 1920x1080
+Severity: High | Priority: High | Reproducibility: 100% (5/5 attempts)
+
+Preconditions:
+- Character has at least 1 stack of 2+ healing potions and all remaining inventory slots filled.
+
+Steps to Reproduce:
+1. Launch the game and load any active save file.
+2. Open the Inventory screen (default key: I).
+3. Left-click and drag a stack of 2+ potions onto a slot containing a single sword.
+4. Release the mouse button.
+
+Expected Result:
+The two items swap slots cleanly, or the dragged stack snaps back to its original slot.
+
+Actual Result:
+The dragged icon freezes mid-cursor, inventory buttons become unresponsive, and the player cannot close the menu or move without force-closing the client.`,
+
+    `ID: BUG-02
+Title: [Gameplay / Collision] Player clips through rock geometry near North Bridge and falls out of map
+Platform / Build: PC, Build v1.4.2, Graphics Preset: Medium
+Severity: High | Priority: Medium | Reproducibility: 80% (4/5 attempts)
+
+Steps to Reproduce:
+1. Travel to Sector 3 (North Bridge entrance, coordinates X: 412, Y: -188).
+2. Sprint toward the angled boulder on the left side of the bridge abutment.
+3. Jump repeatedly while holding forward + strafe left.
+
+Expected Result:
+Solid collision prevents the character from entering the boulder mesh.
+
+Actual Result:
+Character passes inside the rock mesh and falls indefinitely beneath the terrain plane until manual respawn.`,
+
+    `ID: BUG-03
+Title: [Android / Input] Touch controls become unresponsive after receiving a phone call or minimizing app
+Platform / Build: Android 13 (Samsung Galaxy A05s), Build v1.1.0
+Severity: Medium | Priority: High | Reproducibility: 100% (3/3 attempts)
+
+Steps to Reproduce:
+1. Start any active stage on Android device.
+2. Press the Home button (or switch to another app) for 5 seconds.
+3. Tap the game icon to resume the session.
+
+Expected Result:
+Game resumes from pause state and virtual joystick / action buttons respond immediately.
+
+Actual Result:
+Background audio resumes, but the UI overlay does not accept touch input; requires restarting the app.`
+  ];
+
+  function showBug(index, btn) {
+    document.getElementById('bugDisplay').textContent = bugReports[index];
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+  }
+
+  let currentLang = 'en';
+  function toggleLang() {
+    currentLang = currentLang === 'en' ? 'bg' : 'en';
+    document.querySelectorAll('[data-en]').forEach(el => {
+      el.textContent = el.getAttribute('data-' + currentLang);
+    });
+  }
+
+  // Initialize first bug report
+  showBug(0, document.querySelector('.tab-btn'));
+</script>
+
+</body>
+</html>
