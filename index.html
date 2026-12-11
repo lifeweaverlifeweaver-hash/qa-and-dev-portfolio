@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="author" content="L-Weaver-studio/ Tsvetelina Stoyanova" />
   <meta name="description" content="Tsvetelina Stoyanova | Junior QA & Game Tester and Independent Web & Automation Developer (L-Weaver Studio). Remote QA testing, bug reports, test cases, websites, and custom tools." />
-  <title>Tsvetelina Stoyanova | QA Game Tester & Web Developer — L-Weaver Studio</title>
+  <title data-en="Tsvetelina Stoyanova | QA Game Tester & Web Developer — L-Weaver Studio"
+         data-bg="Цветелина Стоянова | QA Game Tester & Уеб Разработчик — L-Weaver Studio">
+    Tsvetelina Stoyanova | QA Game Tester & Web Developer — L-Weaver Studio
+  </title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -57,8 +60,10 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      height: 64px;
+      min-height: 64px;
+      padding: 8px 0;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
     .brand {
@@ -71,14 +76,14 @@
 
     .nav-links {
       display: flex;
-      gap: 16px;
+      gap: 14px;
       align-items: center;
       flex-wrap: wrap;
     }
 
     .nav-links a {
       color: var(--text-muted);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 500;
     }
     .nav-links a:hover { color: var(--text); text-decoration: none; }
@@ -169,6 +174,18 @@
     }
     .btn-secondary:hover { background: var(--bg-card-hover); }
 
+    .btn-small {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      border-radius: 6px;
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn-small:hover { border-color: var(--accent); color: var(--accent); }
+
     /* Sections */
     section {
       padding: 52px 0;
@@ -244,11 +261,19 @@
     }
 
     /* Tabs & Code/Spec Showcase */
+    .qa-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
     .tabs-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 16px;
     }
 
     .tab-btn {
@@ -358,6 +383,13 @@
       resize: vertical;
     }
 
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
     .form-status {
       margin-top: 12px;
       font-size: 0.9rem;
@@ -402,7 +434,6 @@
     }
 
     @media (max-width: 640px) {
-      .nav-links a.hide-mobile { display: none; }
       .hero { padding: 44px 0 36px; }
     }
   </style>
@@ -412,13 +443,13 @@
 <header>
   <div class="container nav">
     <div class="brand">Tsvetelina Stoyanova <span>| L-Weaver Studio</span></div>
-    <nav class="nav-links">
-      <a href="#qa" class="hide-mobile" data-en="QA Capabilities" data-bg="QA Умения">QA Capabilities</a>
-      <a href="#bugs" class="hide-mobile" data-en="Bug Reports & Test Cases" data-bg="Бъгове & Тест Кейсове">Bug Reports & Test Cases</a>
-      <a href="#projects" class="hide-mobile" data-en="Projects" data-bg="Проекти">Projects</a>
-      <a href="#services" class="hide-mobile" data-en="Services (€)" data-bg="Услуги (€)">Services (€)</a>
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="#qa" data-en="QA Capabilities" data-bg="QA Умения">QA Capabilities</a>
+      <a href="#bugs" data-en="Bug Reports & Test Cases" data-bg="Бъгове & Тест Кейсове">Bug Reports & Test Cases</a>
+      <a href="#projects" data-en="Projects" data-bg="Проекти">Projects</a>
+      <a href="#services" data-en="Services (€)" data-bg="Услуги (€)">Services (€)</a>
       <a href="#contact" data-en="Contact" data-bg="Контакт">Contact</a>
-      <button class="lang-btn" id="langToggle" onclick="toggleLang()">BG / EN</button>
+      <button type="button" class="lang-btn" id="langToggle" onclick="toggleLang()">BG / EN</button>
     </nav>
   </div>
 </header>
@@ -429,7 +460,7 @@
     <div class="container">
       <div class="badge-row">
         <span class="badge green" data-en="● Available for Remote QA Roles & Client Projects" data-bg="● Свободна за Remote QA позиции и клиентски проекти">● Available for Remote QA Roles & Client Projects</span>
-        <span class="badge">Varna (Zornitsa), Bulgaria — Remote</span>
+        <span class="badge" data-en="Varna (Zornitsa), Bulgaria — Remote" data-bg="Варна (с. Зорница), България — Remote">Varna (Zornitsa), Bulgaria — Remote</span>
       </div>
 
       <h1 data-en="Junior QA Game Tester & Independent Web / Automation Builder"
@@ -517,12 +548,15 @@
         Structured bug reports plus Smoke Test and Regression Test cases prepared in written English.
       </p>
 
-      <div class="tabs-bar">
-        <button class="tab-btn active" onclick="showQaItem('bug', 0, this)">BUG-01: Inventory Soft-Lock</button>
-        <button class="tab-btn" onclick="showQaItem('bug', 1, this)">BUG-02: Rock Collision Clip</button>
-        <button class="tab-btn" onclick="showQaItem('bug', 2, this)">BUG-03: Android Resume Freeze</button>
-        <button class="tab-btn tc-tab" onclick="showQaItem('tc', 0, this)">TC-SMOKE-01: Core Boot & Save Flow</button>
-        <button class="tab-btn tc-tab" onclick="showQaItem('tc', 1, this)">TC-REG-02: Currency & Inventory Regression</button>
+      <div class="qa-toolbar">
+        <div class="tabs-bar">
+          <button type="button" class="tab-btn active" onclick="showQaItem('bug', 0, this)">BUG-01: Inventory Soft-Lock</button>
+          <button type="button" class="tab-btn" onclick="showQaItem('bug', 1, this)">BUG-02: Rock Collision Clip</button>
+          <button type="button" class="tab-btn" onclick="showQaItem('bug', 2, this)">BUG-03: Android Resume Freeze</button>
+          <button type="button" class="tab-btn tc-tab" onclick="showQaItem('tc', 0, this)">TC-SMOKE-01: Core Boot & Save Flow</button>
+          <button type="button" class="tab-btn tc-tab" onclick="showQaItem('tc', 1, this)">TC-REG-02: Currency & Inventory Regression</button>
+        </div>
+        <button type="button" class="btn-small" id="copyQaBtn" onclick="copyCurrentQa()" data-en="Copy Report" data-bg="Копирай">Copy Report</button>
       </div>
 
       <div class="spec-box" id="qaDisplay"></div>
@@ -546,11 +580,187 @@
              data-bg="Основен хъб за уеб разработка и дигитални решения, представящ уеб приложения, автоматизации и услуги.">
             Main web engineering and digital solutions hub showcasing web apps, automation tools, and client services.
           </p>
-          <a href="https://lifeweaverlifeweaver-hash.github.io/L-Weaver-Studio.github.io/" target="_blank" rel="noopener">Visit Live Site →</a>
+          <a href="https://lifeweaverlifeweaver-hash.github.io/L-Weaver-Studio.github.io/" target="_blank" rel="noopener" data-en="Visit Live Site →" data-bg="Отвори сайта →">Visit Live Site →</a>
           <div class="tags"><span class="tag">HTML/CSS/JS</span><span class="tag">Responsive UI</span></div>
         </div>
 
         <div class="card">
           <h3>BuildCost Pro / ПТО Мастър</h3>
           <p data-en="Construction quantity-surveying, Act 19 documentation, and unit-pricing calculator built in Euros (€)."
-             data-bg="Софтуер за строително остойностяване, КСС, Акт 19 и калкулация на единични цени в евро (€
+             data-bg="Софтуер за строително остойностяване, КСС, Акт 19 и калкулация на единични цени в евро (€).">
+            Construction quantity-surveying, Act 19 documentation, and unit-pricing calculator built in Euros (€).
+          </p>
+          <a href="https://lifeweaverlifeweaver-hash.github.io/buildcost-pro.html" target="_blank" rel="noopener" data-en="Open Web App →" data-bg="Отвори приложението →">Open Web App →</a>
+          <div class="tags"><span class="tag">Calculator Logic</span><span class="tag">Euro (€)</span></div>
+        </div>
+
+        <div class="card">
+          <h3>AffiliateFlow 10%</h3>
+          <p data-en="Automated partner promotion generator, social post builder, and digital contract-signing workflow."
+             data-bg="Система за партньорски маркетинг, генериране на постове и онлайн подписване на договори.">
+            Automated partner promotion generator, social post builder, and digital contract-signing workflow.
+          </p>
+          <a href="https://lifeweaverlifeweaver-hash.github.io/AffiliateFlow-10-/" target="_blank" rel="noopener" data-en="Open Web App →" data-bg="Отвори приложението →">Open Web App →</a>
+          <div class="tags"><span class="tag">Workflow</span><span class="tag">Lead Gen</span></div>
+        </div>
+
+        <div class="card">
+          <h3>L-Weaver Kids Academy</h3>
+          <p data-en="Gamified interactive educational platform for grades 1–4 with instant scoring, levels, and mobile-first UI."
+             data-bg="Геймифицирана образователна платформа за 1–4 клас с нива, точки и мобилен интерфейс.">
+            Gamified interactive educational platform for grades 1–4 with instant scoring, levels, and mobile-first UI.
+          </p>
+          <a href="https://lifeweaverlifeweaver-hash.github.io/l-weaver-kids-academy/" target="_blank" rel="noopener" data-en="Play / Test App →" data-bg="Тествай приложението →">Play / Test App →</a>
+          <div class="tags"><span class="tag">Gamification</span><span class="tag">UI/UX</span></div>
+        </div>
+
+        <div class="card">
+          <h3>BritishPuzzles Storefront</h3>
+          <p data-en="Lightweight e-commerce catalog and ordering storefront priced in Euros with clean mobile navigation."
+             data-bg="Лек онлайн каталог и магазин за пъзели с цени в евро и изчистена мобилна навигация.">
+            Lightweight e-commerce catalog and ordering storefront priced in Euros with clean mobile navigation.
+          </p>
+          <a href="https://lifeweaverlifeweaver-hash.github.io/british-puzzles/" target="_blank" rel="noopener" data-en="View Storefront →" data-bg="Виж магазина →">View Storefront →</a>
+          <div class="tags"><span class="tag">E-Commerce</span><span class="tag">Euro (€)</span></div>
+        </div>
+
+        <div class="card">
+          <h3>L-Studio Portfolio</h3>
+          <p data-en="Compact showcase of web prototypes, business landing pages, and custom front-end components."
+             data-bg="Компактно портфолио с уеб прототипи, бизнес страници и фронтенд компоненти.">
+            Compact showcase of web prototypes, business landing pages, and custom front-end components.
+          </p>
+          <a href="https://lifeweaverlifeweaver-hash.github.io/L-studio/" target="_blank" rel="noopener" data-en="View L-Studio →" data-bg="Виж L-Studio →">View L-Studio →</a>
+          <div class="tags"><span class="tag">Prototypes</span><span class="tag">Front-End</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES FOR CLIENTS (EUR ONLY) -->
+  <section id="services">
+    <div class="container">
+      <h2 data-en="Services & Packages for Clients (Prices in €)" data-bg="Услуги и Пакети за Клиенти (Цени в €)">Services & Packages for Clients (Prices in €)</h2>
+      <p class="section-sub"
+         data-en="Clear, fixed-scope solutions with fast delivery and zero unnecessary overhead."
+         data-bg="Ясни решения с фиксиран обхват, бързо изпълнение и без излишни разходи.">
+        Clear, fixed-scope solutions with fast delivery and zero unnecessary overhead.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3 data-en="Website / App QA Audit" data-bg="QA Одит на сайт или приложение">Website / App QA Audit</h3>
+          <div class="price" data-en="From €50" data-bg="От 50 €">From €50</div>
+          <p data-en="Full manual testing of your website, store, or indie game build on desktop & mobile."
+             data-bg="Пълно ръчно тестване на вашия сайт, магазин или игра на десктоп и телефон.">
+            Full manual testing of your website, store, or indie game build on desktop & mobile.
+          </p>
+          <ul class="clean-list">
+            <li data-en="Broken links, forms, checkout & UI layout checks" data-bg="Проверка на форми, количка, линкове и мобилна визия">Broken links, forms, checkout & UI layout checks</li>
+            <li data-en="Prioritized Bug Report document (EN or BG)" data-bg="Подреден документ с всички открити грешки и решения">Prioritized Bug Report document (EN or BG)</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 data-en="Business Landing Page / Portfolio" data-bg="Бизнес сайт / Landing Page">Business Landing Page / Portfolio</h3>
+          <div class="price" data-en="From €150" data-bg="От 150 €">From €150</div>
+          <p data-en="Fast, mobile-ready website with Viber/WhatsApp integration, contact forms, and SEO setup."
+             data-bg="Бърз, мобилен сайт с директна връзка към Viber, форма за запитвания и SEO основа.">
+            Fast, mobile-ready website with Viber/WhatsApp integration, contact forms, and SEO setup.
+          </p>
+          <ul class="clean-list">
+            <li data-en="Zero monthly hosting fees option (GitHub Pages)" data-bg="Възможност за 0 € месечен хостинг (GitHub Pages)">Zero monthly hosting fees option (GitHub Pages)</li>
+            <li data-en="Delivered ready to attract clients in 3–5 days" data-bg="Готов за привличане на клиенти за 3–5 дни">Delivered ready to attract clients in 3–5 days</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 data-en="Custom Calculator / Automation Tool" data-bg="Персонален калкулатор / Автоматизация">Custom Calculator / Automation Tool</h3>
+          <div class="price" data-en="From €200" data-bg="От 200 €">From €200</div>
+          <p data-en="Tailored web tools for pricing quotes, PDF generation, WordPress, or workflow automation."
+             data-bg="Инструменти за оферти, генериране на PDF документи, WordPress или бизнес автоматизация.">
+            Tailored web tools for pricing quotes, PDF generation, WordPress, or workflow automation.
+          </p>
+          <ul class="clean-list">
+            <li data-en="Built specifically for your business rules" data-bg="Изработено точно по правилата на вашия бизнес">Built specifically for your business rules</li>
+            <li data-en="Full source code ownership included" data-bg="Пълна собственост върху изходния код">Full source code ownership included</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT & WEB3FORMS -->
+  <section id="contact">
+    <div class="container">
+      <h2 data-en="Direct Contact & Inquiry Form" data-bg="Директен Контакт и Форма за Запитвания">Direct Contact & Inquiry Form</h2>
+      <p class="section-sub"
+         data-en="Send a message directly to my email for QA / Game Tester job opportunities, test tasks, or client projects."
+         data-bg="Изпратете съобщение директно на имейла ми за QA / Game Tester позиции, тестови задачи или клиентски проекти.">
+        Send a message directly to my email for QA / Game Tester job opportunities, test tasks, or client projects.
+      </p>
+
+      <div class="contact-layout">
+        <div class="form-card">
+          <form id="web3form" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+            <input type="hidden" name="subject" value="New Inquiry — L-Weaver Studio Portfolio" />
+            <input type="hidden" name="from_name" value="L-Weaver Studio Portfolio" />
+            <input type="checkbox" name="botcheck" style="display:none;" />
+
+            <div class="form-group">
+              <label for="name" data-en="Your Name / Company *" data-bg="Вашето име / Фирма *">Your Name / Company *</label>
+              <input type="text" id="name" name="name" class="form-control" required
+                     data-placeholder-en="e.g. Ivan Petrov / Game Studio"
+                     data-placeholder-bg="напр. Иван Петров / Студио за игри"
+                     placeholder="e.g. Ivan Petrov / Game Studio" />
+            </div>
+
+            <div class="form-group">
+              <label for="email" data-en="Your Email *" data-bg="Вашият имейл *">Your Email *</label>
+              <input type="email" id="email" name="email" class="form-control" required
+                     data-placeholder-en="name@example.com"
+                     data-placeholder-bg="ime@primer.bg"
+                     placeholder="name@example.com" />
+            </div>
+
+            <div class="form-group">
+              <label for="inquiry_type" data-en="Inquiry Type" data-bg="Тип запитване">Inquiry Type</label>
+              <select id="inquiry_type" name="inquiry_type" class="form-control">
+                <option value="Junior QA / Game Tester Job or Test Task"
+                        data-en="Junior QA / Game Tester Job or Test Task"
+                        data-bg="Позиция Junior QA / Game Tester или тестова задача">Junior QA / Game Tester Job or Test Task</option>
+                <option value="Website / App QA Audit (€)"
+                        data-en="Website / App QA Audit (€)"
+                        data-bg="QA одит на сайт / приложение (€)">Website / App QA Audit (€)</option>
+                <option value="Business Website / Landing Page (€)"
+                        data-en="Business Website / Landing Page (€)"
+                        data-bg="Бизнес сайт / Landing Page (€)">Business Website / Landing Page (€)</option>
+                <option value="Custom Calculator / Automation (€)"
+                        data-en="Custom Calculator / Automation (€)"
+                        data-bg="Персонален калкулатор / автоматизация (€)">Custom Calculator / Automation (€)</option>
+                <option value="Other Collaboration"
+                        data-en="Other Collaboration"
+                        data-bg="Друго запитване / сътрудничество">Other Collaboration</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message" data-en="Project Details / Role Info *" data-bg="Детайли за проекта или позицията *">Project Details / Role Info *</label>
+              <textarea id="message" name="message" class="form-control" required
+                        data-placeholder-en="Describe your role, test build link, or project requirements..."
+                        data-placeholder-bg="Опишете позицията, линк към тестов билд или изискванията за проекта..."
+                        placeholder="Describe your role, test build link, or project requirements..."></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="submitBtn" data-en="Send Message" data-bg="Изпрати съобщение">Send Message</button>
+              <button type="button" class="btn btn-secondary" onclick="openMailFallback()" data-en="Open Email App" data-bg="Отвори пощенски клиент">Open Email App</button>
+            </div>
+            <div class="form-status" id="formStatus"></div>
+          </form>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-item">
+            <small data-en="
